@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/08/25 16:48:08 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/22 13:54:04 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,37 @@
 
 # include "../lib/Get_next_line/get_next_line.h"
 # include "../lib/LIBFT_WITH_BONUS-master/libft.h"
+# include "../lib/minilibx-linux/mlx.h"
 # include <fcntl.h>
 # include <stdio.h>
 # include <stdlib.h>
+# include <math.h>
+# include <unistd.h>
+
+# define WINDOW_WIDTH 1920
+# define WINDOW_HEIGHT 1080
+# define TILE_SIZE 64
+# define ROTATE_SPEED 0.1
+# define MOVE_SPEED 0.1
+
+
+# define KEY_ESC 65307
+# define KEY_W 119
+# define KEY_A 97
+# define KEY_S 115
+# define KEY_D 100
+# define KEY_LEFT 65361
+# define KEY_RIGHT 65363
 
 typedef struct s_player
 {
 	double x;
 	double y;
-	char orientation; //(N,S,E,W)
+	double dir_x;
+	double dir_y;
+	double plane_x;
+	double plane_y;
+	char orientation;
 }		t_player;
 
 typedef struct s_map
@@ -39,12 +61,50 @@ typedef struct s_map
 	int ceiling_color;
 }		t_map;
 
+typedef struct s_texture
+{
+	void *img;
+	char *data;
+	int width;
+	int height;
+	int bpp;
+	int size_line;
+	int endian;
+}		t_texture;
+
+typedef struct s_ray
+{
+	double camera_x;
+	double ray_dir_x;
+	double ray_dir_y;
+	int map_x;
+	int map_y;
+	double delta_dist_x;
+	double delta_dist_y;
+	double side_dist_x;
+	double side_dist_y;
+	int step_x;
+	int step_y;
+	int hit;
+	int side;
+	double perp_wall_dist;
+	int line_height;
+	int draw_start;
+	int draw_end;
+}		t_ray;
+
 typedef struct s_game
 {
 	void *mlx;
 	void *win;
+	void *img;
+	char *img_data;
+	int bpp;
+	int size_line;
+	int endian;
 	t_player player;
 	t_map map;
+	t_texture textures[4];
 }		t_game;
 
 int		parse_map(t_game *game, char *file_path);
@@ -66,8 +126,27 @@ int		is_map_line(char *line);
 void	ft_free_tab(char **tab);
 void	init_game(t_game *game);
 void	clean_exit(t_game *game, int status);
-//hooks pour fermer screen
 int		handle_keypress(int keycode, t_game *game);
 int		handle_close(t_game *game);
+
+int		init_graphics(t_game *game);
+int		load_textures(t_game *game);
+int		render_frame(t_game *game);
+void	cast_rays(t_game *game);
+void	cast_single_ray(t_game *game, t_ray *ray, int x);
+void	calculate_ray_direction(t_game *game, t_ray *ray, int x);
+void	calculate_step_and_side_dist(t_game *game, t_ray *ray);
+void	perform_dda(t_game *game, t_ray *ray);
+void	calculate_wall_distance(t_game *game, t_ray *ray);
+void	calculate_line_height(t_ray *ray);
+void	draw_textured_line(t_game *game, t_ray *ray, int x);
+void	pixel_put_img(t_game *game, int x, int y, int color);
+int		get_texture_color(t_game *game, t_ray *ray, int y);
+void	init_player_direction(t_game *game);
+
+// Movement functions
+void	move_player(t_game *game, double move_x, double move_y);
+void	rotate_player(t_game *game, double angle);
+int		is_valid_position(t_game *game, double x, double y);
 
 #endif
