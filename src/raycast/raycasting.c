@@ -6,7 +6,7 @@
 /*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:16:39 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 14:22:59 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/22 14:35:49 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,13 +98,4 @@ void	calculate_line_height(t_ray *ray)
 	ray->draw_end = ray->line_height / 2 + WINDOW_HEIGHT / 2;
 	if (ray->draw_end >= WINDOW_HEIGHT)
 		ray->draw_end = WINDOW_HEIGHT - 1;
-}
-
-void	cast_single_ray(t_game *game, t_ray *ray, int x)
-{
-	calculate_ray_direction(game, ray, x);
-	calculate_step_and_side_dist(game, ray);
-	perform_dda(game, ray);
-	calculate_wall_distance(game, ray);
-	calculate_line_height(ray);
 }
