@@ -3,65 +3,57 @@
 /*                                                        :::      ::::::::   */
 /*   validate_map.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:13:52 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 14:31:04 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/22 19:12:04 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "../../include/cub3d.h"
 
-int	is_valid_char(char c)
+static void	set_player_position(t_game *game, int i, int j)
 {
-	return (c == '0' || c == '1' || c == 'N' || c == 'S' || c == 'E' || c == 'W'
-		|| c == ' ');
+	game->player.x = j + 0.5;
+	game->player.y = i + 0.5;
+	game->player.orientation = game->map.grid[i][j];
 }
 
-int	validate_chars(t_game *game)
+int	validate_row_chars(t_game *game, int i, int *player_count)
 {
-	int	player_count;
+	int	j;
 
-	int i, j;
-	player_count = 0;
-	for (i = 0; i < game->map.height; i++)
+	j = 0;
+	while (game->map.grid[i][j])
 	{
-		for (j = 0; game->map.grid[i][j]; j++)
+		if (!is_valid_char(game->map.grid[i][j]))
 		{
-			if (!is_valid_char(game->map.grid[i][j]))
-			{
-				printf("Error\nInvalid character in map: %c\n",
-					game->map.grid[i][j]);
-				return (1);
-			}
-			if (game->map.grid[i][j] == 'N' || game->map.grid[i][j] == 'S'
-				|| game->map.grid[i][j] == 'E' || game->map.grid[i][j] == 'W')
-			{
-				player_count++;
-				game->player.x = j + 0.5;
-				game->player.y = i + 0.5;
-				game->player.orientation = game->map.grid[i][j];
-			}
+			printf("Error\nInvalid character in map: %c\n",
+				game->map.grid[i][j]);
+			return (1);
 		}
-	}
-	if (player_count != 1)
-	{
-		printf("Error\nMap must have exactly one player starting position\n");
-		return (1);
+		if (is_player_char(game->map.grid[i][j]))
+		{
+			(*player_count)++;
+			set_player_position(game, i, j);
+		}
+		j++;
 	}
 	return (0);
 }
 
-int	is_surrounded_by_walls(t_game *game, int y, int x)
+int	check_boundaries(t_game *game, int y, int x)
 {
-	if (game->map.grid[y][x] == ' ' || game->map.grid[y][x] == '1')
-		return (1);
 	if (y == 0 || y == game->map.height - 1 || x == 0
 		|| x >= (int)ft_strlen(game->map.grid[y]) - 1)
 		return (0);
+	return (1);
+}
+
+int	check_adjacent_spaces(t_game *game, int y, int x)
+{
 	if (y > 0 && (x >= (int)ft_strlen(game->map.grid[y - 1]) || game->map.grid[y
-			- 1][x] == ' '))
+				- 1][x] == ' '))
 		return (0);
 	if (y < game->map.height - 1 && (x >= (int)ft_strlen(game->map.grid[y + 1])
 			|| game->map.grid[y + 1][x] == ' '))
@@ -73,34 +65,7 @@ int	is_surrounded_by_walls(t_game *game, int y, int x)
 	return (1);
 }
 
-int	validate_walls(t_game *game)
+int	is_playable_char(char c)
 {
-	int i, j;
-	for (i = 0; i < game->map.height; i++)
-	{
-		for (j = 0; game->map.grid[i][j]; j++)
-		{
-			// Vérifier uniquement les zones de jeu
-			if (game->map.grid[i][j] == '0' || game->map.grid[i][j] == 'N'
-				|| game->map.grid[i][j] == 'S' || game->map.grid[i][j] == 'E'
-				|| game->map.grid[i][j] == 'W')
-			{
-				if (!is_surrounded_by_walls(game, i, j))
-				{
-					printf("Error\nMap is not surrounded by walls\n");
-					return (1);
-				}
-			}
-		}
-	}
-	return (0);
-}
-
-int	validate_map(t_game *game)
-{
-	if (validate_chars(game) != 0)
-		return (1);
-	if (validate_walls(game) != 0)
-		return (1);
-	return (0);
+	return (c == '0' || c == 'N' || c == 'S' || c == 'E' || c == 'W');
 }

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+         #
+#    By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/27 13:52:24 by eel-abed          #+#    #+#              #
-#    Updated: 2025/09/22 14:05:35 by mafourni         ###   ########.fr        #
+#    Updated: 2025/09/22 19:12:48 by eel-abed         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,6 +27,9 @@ GNL_DIR = lib/Get_next_line
 # Fichiers source
 SRC = 	src/main.c \
 		src/parsing/parse_map.c \
+		src/parsing/parse_map_utils.c \
+		src/parsing/validate_map_utils.c \
+		src/parsing/validate_map_utils_utils.c \
 		src/parsing/parse_textures.c \
 		src/parsing/parse_grid.c \
 		src/parsing/parse_colors.c \
@@ -39,6 +42,7 @@ SRC = 	src/main.c \
 		src/raycast/rendering.c\
 		src/raycast/movement.c\
 		lib/Get_next_line/get_next_line.c
+		
 
 
 OBJ = $(SRC:%.c=$(OBJ_DIR)/%.o)

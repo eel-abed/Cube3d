@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:13:42 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/05/03 19:52:35 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/22 18:40:43 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,66 +17,80 @@ int	is_map_line(char *line)
 	int	i;
 
 	i = 0;
-	// Ignorer les espaces
 	while (line[i] && (line[i] == ' ' || line[i] == '\t'))
 		i++;
-	// Si on trouve un '1' ou un '0', c'est une ligne de carte
 	if (line[i] == '1' || line[i] == '0')
 		return (1);
 	return (0);
 }
 
-int	parse_map_grid(t_game *game, int fd, char *file_path)
+int	count_map_lines(int fd)
 {
 	char	*line;
 	int		map_lines;
-	int		len;
 
-	int i, max_width = 0;
-	// Compter le nombre de lignes de la carte
 	map_lines = 0;
-	while ((line = get_next_line(fd)) != NULL)
+	line = get_next_line(fd);
+	while (line != NULL)
 	{
 		if (is_map_line(line))
 			map_lines++;
 		free(line);
+		line = get_next_line(fd);
 	}
-	// Vérifier si la carte est vide
+	return (map_lines);
+}
+
+int	allocate_map_memory(t_game *game, int map_lines)
+{
 	if (map_lines == 0)
 	{
 		printf("Error\nEmpty map\n");
 		return (1);
 	}
-	// Allouer la mémoire pour la carte
 	game->map.grid = (char **)malloc(sizeof(char *) * (map_lines + 1));
 	if (!game->map.grid)
 		return (1);
 	game->map.height = map_lines;
-	// Réouvrir le fichier pour lire la carte
-	close(fd);
-	fd = open_map_file(file_path);
-	// Sauter les lignes jusqu'à la carte
+	return (0);
+}
+
+void	process_map_line(t_game *game, char *line, int *i, int *max_width)
+{
+	int	len;
+
+	len = ft_strlen(line);
+	if (len > 0 && line[len - 1] == '\n')
+		line[len - 1] = '\0';
+	game->map.grid[*i] = ft_strdup(line);
+	len = ft_strlen(game->map.grid[*i]);
+	if (len > *max_width)
+		*max_width = len;
+	(*i)++;
+}
+
+int	read_map_lines(t_game *game, int fd, int map_lines, int *max_width)
+{
+	char	*line;
+	int		i;
+
 	i = 0;
-	while ((line = get_next_line(fd)) != NULL)
+	*max_width = 0;
+	line = get_next_line(fd);
+	while (line != NULL)
 	{
 		if (is_map_line(line))
 		{
-			// Nettoyer la ligne (enlever le newline)
-			len = ft_strlen(line);
-			if (len > 0 && line[len - 1] == '\n')
-				line[len - 1] = '\0';
-			game->map.grid[i] = ft_strdup(line);
-			// Mettre à jour la largeur maximale
-			len = ft_strlen(game->map.grid[i]);
-			if (len > max_width)
-				max_width = len;
-			i++;
+			process_map_line(game, line, &i, max_width);
+			if (i >= map_lines)
+			{
+				free(line);
+				break ;
+			}
 		}
 		free(line);
-		if (i >= map_lines)
-			break ;
+		line = get_next_line(fd);
 	}
 	game->map.grid[i] = NULL;
-	game->map.width = max_width;
 	return (0);
 }
