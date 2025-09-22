@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 20:10:00 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/05/03 19:43:51 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/22 14:23:46 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 void	init_game(t_game *game)
 {
-	// Initialiser tous les pointeurs à NULL
 	ft_bzero(game, sizeof(t_game));
 }
 
@@ -22,7 +21,23 @@ void	clean_exit(t_game *game, int status)
 {
 	int	i;
 
-	// Libérer la mémoire de la grille
+	i = 0;
+	while (i < 4)
+	{
+		if (game->textures[i].img)
+			mlx_destroy_image(game->mlx, game->textures[i].img);
+		i++;
+	}
+	if (game->img)
+		mlx_destroy_image(game->mlx, game->img);
+	if (game->win)
+		mlx_destroy_window(game->mlx, game->win);
+	if (game->mlx)
+	{
+		mlx_destroy_display(game->mlx);
+		free(game->mlx);
+	}
+
 	if (game->map.grid)
 	{
 		i = 0;
@@ -33,7 +48,6 @@ void	clean_exit(t_game *game, int status)
 		}
 		free(game->map.grid);
 	}
-	// Libérer les textures
 	if (game->map.no_texture)
 		free(game->map.no_texture);
 	if (game->map.so_texture)
@@ -45,38 +59,24 @@ void	clean_exit(t_game *game, int status)
 	exit(status);
 }
 
-// Fonction pour afficher la carte (utile pour déboguer)
-void	print_map(t_game *game)
-{
-	int	i;
-
-	printf("Map dimensions: %d x %d\n", game->map.width, game->map.height);
-	printf("Player position: (%.1f, %.1f) facing %c\n", game->player.x,
-		game->player.y, game->player.orientation);
-	printf("Textures: \n");
-	printf("  NO: %s\n", game->map.no_texture);
-	printf("  SO: %s\n", game->map.so_texture);
-	printf("  WE: %s\n", game->map.we_texture);
-	printf("  EA: %s\n", game->map.ea_texture);
-	printf("Colors: \n");
-	printf("  Floor: RGB(%d, %d, %d)\n", (game->map.floor_color >> 16) & 0xFF,
-		(game->map.floor_color >> 8) & 0xFF, game->map.floor_color & 0xFF);
-	printf("  Ceiling: RGB(%d, %d, %d)\n",
-		(game->map.ceiling_color >> 16) & 0xFF,
-		(game->map.ceiling_color >> 8) & 0xFF, game->map.ceiling_color & 0xFF);
-	printf("Map grid:\n");
-	i = 0;
-	while (i < game->map.height)
-	{
-		printf("%s\n", game->map.grid[i]);
-		i++;
-	}
-}
-
 int	handle_keypress(int keycode, t_game *game)
 {
-	if (keycode == 65307) // ESC key
-		clean_exit(game, 0);
+	if (keycode == KEY_ESC)
+		handle_close(game);
+	else if (keycode == KEY_W)
+		move_player(game, game->player.dir_x * MOVE_SPEED, game->player.dir_y * MOVE_SPEED);
+	else if (keycode == KEY_S)
+		move_player(game, -game->player.dir_x * MOVE_SPEED, -game->player.dir_y * MOVE_SPEED);
+	else if (keycode == KEY_A)
+		move_player(game, game->player.dir_y * MOVE_SPEED, -game->player.dir_x * MOVE_SPEED);
+	else if (keycode == KEY_D)
+		move_player(game, -game->player.dir_y * MOVE_SPEED, game->player.dir_x * MOVE_SPEED);
+	else if (keycode == KEY_LEFT)
+		rotate_player(game, -ROTATE_SPEED);
+	else if (keycode == KEY_RIGHT)
+		rotate_player(game, ROTATE_SPEED);
+	
+	render_frame(game);
 	return (0);
 }
 
@@ -91,24 +91,26 @@ int	main(int argc, char **argv)
 	t_game	game;
 
 	if (argc != 2)
-	{
-		printf("Error\nUsage: %s <map.cub>\n", argv[0]);
-		return (1);
-	}
+		return (write(2, "Error\nUsage: ./cub3D <map.cub>\n", 31), 1);
 	init_game(&game);
-	// Effectuer le parsing
 	if (parse_map(&game, argv[1]) == 0)
 	{
-		printf("Parsing successful!\n");
-		print_map(&game);
-		// Point d'intégration pour votre coéquipier
-		printf("\nParsing complete, ready for raycasting!\n");
+		if (!init_graphics(&game))
+			clean_exit(&game, 1);
+		init_player_direction(&game);
+		if (!load_textures(&game))
+			clean_exit(&game, 1);
+
+		mlx_hook(game.win, 2, 1L<<0, handle_keypress, &game);
+		mlx_hook(game.win, 17, 1L<<17, handle_close, &game);
+		mlx_loop_hook(game.mlx, render_frame, &game);
+
+		render_frame(&game);
+
+		mlx_loop(game.mlx);
 	}
 	else
-	{
-		printf("Parsing failed, exiting.\n");
 		return (1);
-	}
 	clean_exit(&game, 0);
 	return (0);
 }

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+         #
+#    By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/27 13:52:24 by eel-abed          #+#    #+#              #
-#    Updated: 2025/05/03 20:01:04 by eel-abed         ###   ########.fr        #
+#    Updated: 2025/09/22 14:05:35 by mafourni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,22 +33,27 @@ SRC = 	src/main.c \
 		src/parsing/parse_file.c\
 		src/parsing/validate_map.c\
 		src/parsing/parsing_utils.c\
+		src/raycast/init_graphics.c\
+		src/raycast/textures.c\
+		src/raycast/raycasting.c\
+		src/raycast/rendering.c\
+		src/raycast/movement.c\
 		lib/Get_next_line/get_next_line.c
 
-# Fichiers objet
+
 OBJ = $(SRC:%.c=$(OBJ_DIR)/%.o)
 
-# Bibliothèques
+
 LIBFT = $(LIBFT_DIR)/libft.a
 MLX = $(MLX_DIR)/libmlx.a
 
-# Chemins d'inclusion
+
 INCLUDES = -I$(INC_DIR) -I$(LIBFT_DIR) -I$(MLX_DIR) -I$(GNL_DIR)
 
-# Bibliothèques pour la liaison
+
 LIBS = -L$(LIBFT_DIR) -lft -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
 
-# Règles
+
 all: $(NAME)
 
 $(NAME): $(LIBFT) $(MLX) $(OBJ)
