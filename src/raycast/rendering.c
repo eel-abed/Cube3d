@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   rendering.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:16:32 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 13:26:32 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/22 14:23:25 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "../../include/cub3d.h"
 
@@ -24,7 +23,6 @@ void	draw_textured_line(t_game *game, t_ray *ray, int x)
 		pixel_put_img(game, x, y, game->map.ceiling_color);
 		y++;
 	}
-	
 	y = ray->draw_start;
 	while (y <= ray->draw_end)
 	{
@@ -32,7 +30,6 @@ void	draw_textured_line(t_game *game, t_ray *ray, int x)
 		pixel_put_img(game, x, y, color);
 		y++;
 	}
-	
 	y = ray->draw_end + 1;
 	while (y < WINDOW_HEIGHT)
 	{

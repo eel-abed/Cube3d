@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 13:54:04 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/22 14:17:04 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,9 +144,11 @@ void	pixel_put_img(t_game *game, int x, int y, int color);
 int		get_texture_color(t_game *game, t_ray *ray, int y);
 void	init_player_direction(t_game *game);
 
-// Movement functions
 void	move_player(t_game *game, double move_x, double move_y);
 void	rotate_player(t_game *game, double angle);
 int		is_valid_position(t_game *game, double x, double y);
+void	init_player_dir_vector(t_game *game);
+void	init_camera_plane(t_game *game);
+void	init_player_direction(t_game *game);
 
 #endif

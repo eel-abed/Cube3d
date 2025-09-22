@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:16:39 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 13:16:42 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/22 14:22:59 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "../../include/cub3d.h"
 
@@ -18,10 +17,8 @@ void	calculate_ray_direction(t_game *game, t_ray *ray, int x)
 	ray->camera_x = 2 * x / (double)WINDOW_WIDTH - 1;
 	ray->ray_dir_x = game->player.dir_x + game->player.plane_x * ray->camera_x;
 	ray->ray_dir_y = game->player.dir_y + game->player.plane_y * ray->camera_x;
-	
 	ray->map_x = (int)game->player.x;
 	ray->map_y = (int)game->player.y;
-	
 	if (ray->ray_dir_x == 0)
 		ray->delta_dist_x = 1e30;
 	else
@@ -30,7 +27,6 @@ void	calculate_ray_direction(t_game *game, t_ray *ray, int x)
 		ray->delta_dist_y = 1e30;
 	else
 		ray->delta_dist_y = fabs(1 / ray->ray_dir_y);
-	
 	ray->hit = 0;
 }
 
@@ -44,7 +40,8 @@ void	calculate_step_and_side_dist(t_game *game, t_ray *ray)
 	else
 	{
 		ray->step_x = 1;
-		ray->side_dist_x = (ray->map_x + 1.0 - game->player.x) * ray->delta_dist_x;
+		ray->side_dist_x = (ray->map_x + 1.0 - game->player.x)
+			* ray->delta_dist_x;
 	}
 	if (ray->ray_dir_y < 0)
 	{
@@ -54,7 +51,8 @@ void	calculate_step_and_side_dist(t_game *game, t_ray *ray)
 	else
 	{
 		ray->step_y = 1;
-		ray->side_dist_y = (ray->map_y + 1.0 - game->player.y) * ray->delta_dist_y;
+		ray->side_dist_y = (ray->map_y + 1.0 - game->player.y)
+			* ray->delta_dist_y;
 	}
 }
 
@@ -74,9 +72,9 @@ void	perform_dda(t_game *game, t_ray *ray)
 			ray->map_y += ray->step_y;
 			ray->side = 1;
 		}
-		if (ray->map_x < 0 || ray->map_x >= game->map.width ||
-			ray->map_y < 0 || ray->map_y >= game->map.height ||
-			game->map.grid[ray->map_y][ray->map_x] == '1')
+		if (ray->map_x < 0 || ray->map_x >= game->map.width || ray->map_y < 0
+			|| ray->map_y >= game->map.height
+			|| game->map.grid[ray->map_y][ray->map_x] == '1')
 			ray->hit = 1;
 	}
 }
@@ -84,9 +82,11 @@ void	perform_dda(t_game *game, t_ray *ray)
 void	calculate_wall_distance(t_game *game, t_ray *ray)
 {
 	if (ray->side == 0)
-		ray->perp_wall_dist = (ray->map_x - game->player.x + (1 - ray->step_x) / 2) / ray->ray_dir_x;
+		ray->perp_wall_dist = (ray->map_x - game->player.x + (1 - ray->step_x)
+				/ 2) / ray->ray_dir_x;
 	else
-		ray->perp_wall_dist = (ray->map_y - game->player.y + (1 - ray->step_y) / 2) / ray->ray_dir_y;
+		ray->perp_wall_dist = (ray->map_y - game->player.y + (1 - ray->step_y)
+				/ 2) / ray->ray_dir_y;
 }
 
 void	calculate_line_height(t_ray *ray)

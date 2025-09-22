@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+         #
+#    By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/27 13:52:24 by eel-abed          #+#    #+#              #
-#    Updated: 2025/09/22 13:31:33 by eel-abed         ###   ########.fr        #
+#    Updated: 2025/09/22 14:05:35 by mafourni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,11 +33,11 @@ SRC = 	src/main.c \
 		src/parsing/parse_file.c\
 		src/parsing/validate_map.c\
 		src/parsing/parsing_utils.c\
-		src/graphics/init_graphics.c\
-		src/graphics/textures.c\
-		src/graphics/raycasting.c\
-		src/graphics/rendering.c\
-		src/graphics/movement.c\
+		src/raycast/init_graphics.c\
+		src/raycast/textures.c\
+		src/raycast/raycasting.c\
+		src/raycast/rendering.c\
+		src/raycast/movement.c\
 		lib/Get_next_line/get_next_line.c
 
 

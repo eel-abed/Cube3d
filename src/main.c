@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 20:10:00 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 13:36:34 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/22 14:23:46 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ void	clean_exit(t_game *game, int status)
 			mlx_destroy_image(game->mlx, game->textures[i].img);
 		i++;
 	}
-	
 	if (game->img)
 		mlx_destroy_image(game->mlx, game->img);
 	if (game->win)
@@ -49,7 +48,6 @@ void	clean_exit(t_game *game, int status)
 		}
 		free(game->map.grid);
 	}
-
 	if (game->map.no_texture)
 		free(game->map.no_texture);
 	if (game->map.so_texture)
@@ -60,9 +58,6 @@ void	clean_exit(t_game *game, int status)
 		free(game->map.ea_texture);
 	exit(status);
 }
-
-
-
 
 int	handle_keypress(int keycode, t_game *game)
 {
@@ -102,9 +97,7 @@ int	main(int argc, char **argv)
 	{
 		if (!init_graphics(&game))
 			clean_exit(&game, 1);
-
 		init_player_direction(&game);
-
 		if (!load_textures(&game))
 			clean_exit(&game, 1);
 
