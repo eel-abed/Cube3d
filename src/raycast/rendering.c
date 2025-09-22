@@ -6,7 +6,7 @@
 /*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:16:32 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 14:23:25 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/22 14:35:32 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,13 @@ int	render_frame(t_game *game)
 	cast_rays(game);
 	mlx_put_image_to_window(game->mlx, game->win, game->img, 0, 0);
 	return (0);
+}
+
+void	cast_single_ray(t_game *game, t_ray *ray, int x)
+{
+	calculate_ray_direction(game, ray, x);
+	calculate_step_and_side_dist(game, ray);
+	perform_dda(game, ray);
+	calculate_wall_distance(game, ray);
+	calculate_line_height(ray);
 }

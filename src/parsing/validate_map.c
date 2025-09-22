@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validate_map.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:13:52 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/05/03 19:40:47 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/22 14:31:04 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ int	validate_chars(t_game *game)
 					game->map.grid[i][j]);
 				return (1);
 			}
-			// Compter les positions du joueur
 			if (game->map.grid[i][j] == 'N' || game->map.grid[i][j] == 'S'
 				|| game->map.grid[i][j] == 'E' || game->map.grid[i][j] == 'W')
 			{
@@ -56,14 +55,11 @@ int	validate_chars(t_game *game)
 
 int	is_surrounded_by_walls(t_game *game, int y, int x)
 {
-	// Si le caractère est un espace ou un mur, pas besoin de vérifier
 	if (game->map.grid[y][x] == ' ' || game->map.grid[y][x] == '1')
 		return (1);
-	// Vérifier si la cellule est à la bordure
 	if (y == 0 || y == game->map.height - 1 || x == 0
 		|| x >= (int)ft_strlen(game->map.grid[y]) - 1)
 		return (0);
-	// Vérifier les cellules adjacentes
 	if (y > 0 && (x >= (int)ft_strlen(game->map.grid[y - 1]) || game->map.grid[y
 			- 1][x] == ' '))
 		return (0);

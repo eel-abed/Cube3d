@@ -6,7 +6,7 @@
 /*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:16:55 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 14:22:36 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/22 14:33:11 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,7 @@ void	init_player_direction(t_game *game)
 	init_player_dir_vector(game);
 	init_camera_plane(game);
 }
+
 void	pixel_put_img(t_game *game, int x, int y, int color)
 {
 	char	*dst;

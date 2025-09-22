@@ -6,7 +6,7 @@
 /*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 14:17:04 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/22 14:36:12 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -150,5 +150,6 @@ int		is_valid_position(t_game *game, double x, double y);
 void	init_player_dir_vector(t_game *game);
 void	init_camera_plane(t_game *game);
 void	init_player_direction(t_game *game);
+void	cast_single_ray(t_game *game, t_ray *ray, int x);
 
 #endif
