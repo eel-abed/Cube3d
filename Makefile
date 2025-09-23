@@ -6,7 +6,7 @@
 #    By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/27 13:52:24 by eel-abed          #+#    #+#              #
-#    Updated: 2025/09/22 19:12:48 by eel-abed         ###   ########.fr        #
+#    Updated: 2025/09/22 19:14:50 by eel-abed         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,7 +24,6 @@ LIBFT_DIR = lib/LIBFT_WITH_BONUS-master
 MLX_DIR = lib/minilibx-linux
 GNL_DIR = lib/Get_next_line
 
-# Fichiers source
 SRC = 	src/main.c \
 		src/parsing/parse_map.c \
 		src/parsing/parse_map_utils.c \

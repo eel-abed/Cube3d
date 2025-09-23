@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 19:12:08 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/22 19:33:33 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@
 # define WINDOW_WIDTH 1920
 # define WINDOW_HEIGHT 1080
 # define TILE_SIZE 64
-# define ROTATE_SPEED 0.1
-# define MOVE_SPEED 0.1
+# define ROTATE_SPEED 0.03
+# define MOVE_SPEED 0.03
 
 # define KEY_ESC 65307
 # define KEY_W 119
@@ -92,6 +92,17 @@ typedef struct s_ray
 	int			draw_end;
 }				t_ray;
 
+typedef struct s_keys
+{
+	int			w;
+	int			a;
+	int			s;
+	int			d;
+	int			left;
+	int			right;
+	int			esc;
+}				t_keys;
+
 typedef struct s_game
 {
 	void		*mlx;
@@ -104,6 +115,7 @@ typedef struct s_game
 	t_player	player;
 	t_map		map;
 	t_texture	textures[4];
+	t_keys		keys;
 }				t_game;
 
 int				parse_map(t_game *game, char *file_path);
@@ -125,7 +137,9 @@ void			ft_free_tab(char **tab);
 void			init_game(t_game *game);
 void			clean_exit(t_game *game, int status);
 int				handle_keypress(int keycode, t_game *game);
+int				handle_keyrelease(int keycode, t_game *game);
 int				handle_close(t_game *game);
+void			process_continuous_input(t_game *game);
 int				validate_file_and_open(char *file_path);
 int				process_map_data(t_game *game, int fd, char *file_path);
 int				init_graphics(t_game *game);
