@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:16:47 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/23 18:05:07 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/23 18:13:06 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,18 +83,15 @@ int	get_tex_x(t_game *game, t_ray *ray, t_texture *texture)
 int	get_texture_color(t_game *game, t_ray *ray, int y)
 {
 	t_texture	*texture;
-	int			tex_num;
 	int			tex_x;
 	int			tex_y;
 	char		*pixel;
-	double		step;
 	double		tex_pos;
 
-	tex_num = get_texture_num(ray);
-	texture = &game->textures[tex_num];
+	texture = &game->textures[get_texture_num(ray)];
 	tex_x = get_tex_x(game, ray, texture);
-	step = 1.0 * texture->height / ray->line_height;
-	tex_pos = (y - WINDOW_HEIGHT / 2 + ray->line_height / 2) * step;
+	tex_pos = (y - WINDOW_HEIGHT / 2 + ray->line_height / 2) * (1.0
+			* texture->height / ray->line_height);
 	tex_y = (int)tex_pos;
 	if (tex_y < 0)
 		tex_y = 0;

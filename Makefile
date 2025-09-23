@@ -6,7 +6,7 @@
 #    By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/27 13:52:24 by eel-abed          #+#    #+#              #
-#    Updated: 2025/09/22 19:14:50 by eel-abed         ###   ########.fr        #
+#    Updated: 2025/09/23 18:20:27 by eel-abed         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,6 +25,7 @@ MLX_DIR = lib/minilibx-linux
 GNL_DIR = lib/Get_next_line
 
 SRC = 	src/main.c \
+		src/main_utils.c \
 		src/parsing/parse_map.c \
 		src/parsing/parse_map_utils.c \
 		src/parsing/validate_map_utils.c \
