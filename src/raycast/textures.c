@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   textures.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:16:47 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 14:23:30 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/23 18:05:07 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,11 +87,19 @@ int	get_texture_color(t_game *game, t_ray *ray, int y)
 	int			tex_x;
 	int			tex_y;
 	char		*pixel;
+	double		step;
+	double		tex_pos;
 
 	tex_num = get_texture_num(ray);
 	texture = &game->textures[tex_num];
 	tex_x = get_tex_x(game, ray, texture);
-	tex_y = (y - ray->draw_start) * texture->height / ray->line_height;
+	step = 1.0 * texture->height / ray->line_height;
+	tex_pos = (y - WINDOW_HEIGHT / 2 + ray->line_height / 2) * step;
+	tex_y = (int)tex_pos;
+	if (tex_y < 0)
+		tex_y = 0;
+	if (tex_y >= texture->height)
+		tex_y = texture->height - 1;
 	pixel = texture->data + (tex_y * texture->size_line + tex_x * (texture->bpp
 				/ 8));
 	return (*(unsigned int *)pixel);
