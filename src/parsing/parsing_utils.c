@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:59:36 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 19:15:28 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 21:24:50 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,8 +76,9 @@ int	parse_color(char *line, int *color_dest)
 	char	*rgb_part;
 	char	*cleaned_rgb;
 	int		result;
-	int		i = 0, j;
+	int		i, j;
 
+	i = 0;
 	trimmed_line = trim_whitespace(line);
 	if (!trimmed_line)
 		return (1);
@@ -126,7 +127,11 @@ int	parse_map_grid(t_game *game, int fd, char *file_path)
 	close(fd);
 	fd = open_map_file(file_path);
 	if (read_map_lines(game, fd, map_lines, &max_width))
+	{
+		close(fd);
 		return (1);
+	}
 	game->map.width = max_width;
+	close(fd);
 	return (0);
 }

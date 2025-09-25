@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_file.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:34:04 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 19:23:10 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 20:43:24 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	convert_spaces_to_zeros(char *line)
 	while (line[i])
 	{
 		if (line[i] == ' ')
-			line[i] = '1';
+			line[i] = 'B';
 		i++;
 	}
 }

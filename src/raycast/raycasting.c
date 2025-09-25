@@ -6,7 +6,7 @@
 /*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:16:39 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 16:10:28 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/25 20:55:03 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,8 @@ void	dda(t_game *game, t_ray *ray)
 		}
 		if (ray->map_x < 0 || ray->map_x >= game->map.width || ray->map_y < 0
 			|| ray->map_y >= game->map.height
-			|| game->map.grid[ray->map_y][ray->map_x] == '1')
+			|| game->map.grid[ray->map_y][ray->map_x] == '1'
+			|| game->map.grid[ray->map_y][ray->map_x] == 'B')
 			ray->hit = 1;
 	}
 }
