@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 18:53:49 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 19:02:15 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 18:56:32 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,13 +70,13 @@ int	validate_chars(t_game *game)
 
 int	is_valid_char(char c)
 {
-	return (c == '0' || c == '1' || c == 'N' || c == 'S' || c == 'E' || c == 'W'
-		|| c == ' ');
+	return (c == '0' || c == '1' || c == 'N' || c == 'S' || c == 'E'
+		|| c == 'W');
 }
 
 int	is_surrounded_by_walls(t_game *game, int y, int x)
 {
-	if (game->map.grid[y][x] == ' ' || game->map.grid[y][x] == '1')
+	if (game->map.grid[y][x] == '1')
 		return (1);
 	if (!check_boundaries(game, y, x))
 		return (0);

@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:13:42 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 18:40:43 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 18:57:29 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ void	process_map_line(t_game *game, char *line, int *i, int *max_width)
 	if (len > 0 && line[len - 1] == '\n')
 		line[len - 1] = '\0';
 	game->map.grid[*i] = ft_strdup(line);
+	convert_spaces_to_zeros(game->map.grid[*i]);
 	len = ft_strlen(game->map.grid[*i]);
 	if (len > *max_width)
 		*max_width = len;

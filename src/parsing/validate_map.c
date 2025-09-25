@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:13:52 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 19:12:04 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 18:56:04 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,15 +52,11 @@ int	check_boundaries(t_game *game, int y, int x)
 
 int	check_adjacent_spaces(t_game *game, int y, int x)
 {
-	if (y > 0 && (x >= (int)ft_strlen(game->map.grid[y - 1]) || game->map.grid[y
-				- 1][x] == ' '))
+	if (y > 0 && x >= (int)ft_strlen(game->map.grid[y - 1]))
 		return (0);
-	if (y < game->map.height - 1 && (x >= (int)ft_strlen(game->map.grid[y + 1])
-			|| game->map.grid[y + 1][x] == ' '))
+	if (y < game->map.height - 1 && x >= (int)ft_strlen(game->map.grid[y + 1]))
 		return (0);
-	if (game->map.grid[y][x - 1] == ' ')
-		return (0);
-	if (game->map.grid[y][x + 1] == ' ' || game->map.grid[y][x + 1] == '\0')
+	if (game->map.grid[y][x + 1] == '\0')
 		return (0);
 	return (1);
 }

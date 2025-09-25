@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:34:04 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/05/03 19:40:21 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 18:57:44 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,4 +35,17 @@ int	open_map_file(char *file_path)
 		return (-1);
 	}
 	return (fd);
+}
+
+void	convert_spaces_to_zeros(char *line)
+{
+	int	i;
+
+	i = 0;
+	while (line[i])
+	{
+		if (line[i] == ' ')
+			line[i] = '0';
+		i++;
+	}
 }
