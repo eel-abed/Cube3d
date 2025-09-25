@@ -6,11 +6,13 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/09 11:53:51 by mafourni          #+#    #+#             */
-/*   Updated: 2025/05/01 16:24:34 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 16:12:40 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+static char	*g_keep_line;
 
 char	*ft_keep_line_clean(char *keep_line)
 {
@@ -52,6 +54,7 @@ char	*ft_read_fd(int fd, char *keep_line)
 {
 	char	buffer[BUFFER_SIZE + 1];
 	int		check_read;
+	char	*temp;
 
 	check_read = 0;
 	check_read = read(fd, buffer, BUFFER_SIZE);
@@ -61,7 +64,11 @@ char	*ft_read_fd(int fd, char *keep_line)
 		if (!keep_line)
 			keep_line = ft_strdup(buffer);
 		else
-			keep_line = ft_strjoin(keep_line, buffer);
+		{
+			temp = ft_strjoin(keep_line, buffer);
+			free(keep_line);
+			keep_line = temp;
+		}
 		if (ft_strchr(keep_line, '\n') != 0)
 			break ;
 		check_read = read(fd, buffer, BUFFER_SIZE);
@@ -71,29 +78,37 @@ char	*ft_read_fd(int fd, char *keep_line)
 
 char	*get_next_line(int fd)
 {
-	static char	*keep_line;
 	char		*line;
 
 	if (BUFFER_SIZE <= 0 || fd < 0 || read(fd, 0, 0) < 0)
-		return (free(keep_line), keep_line = NULL, NULL);
-	keep_line = ft_read_fd(fd, keep_line);
-	if (ft_strchr(keep_line, '\n') == 0)
+		return (free(g_keep_line), g_keep_line = NULL, NULL);
+	g_keep_line = ft_read_fd(fd, g_keep_line);
+	if (ft_strchr(g_keep_line, '\n') == 0)
 	{
-		if (ft_strlen(keep_line) == 0)
+		if (ft_strlen(g_keep_line) == 0)
 		{
-			free(keep_line);
-			keep_line = NULL;
+			free(g_keep_line);
+			g_keep_line = NULL;
 		}
-		return (line = keep_line, keep_line = NULL, line);
+		return (line = g_keep_line, g_keep_line = NULL, line);
 	}
-	line = ft_get_that_line(keep_line);
-	if (line[0] == '\n' && keep_line[1] == '\0')
+	line = ft_get_that_line(g_keep_line);
+	if (line[0] == '\n' && g_keep_line[1] == '\0')
 	{
-		if (keep_line != NULL)
-			free(keep_line);
-		keep_line = NULL;
+		if (g_keep_line != NULL)
+			free(g_keep_line);
+		g_keep_line = NULL;
 	}
 	else
-		ft_keep_line_clean(keep_line);
+		ft_keep_line_clean(g_keep_line);
 	return (line);
+}
+
+void	cleanup_get_next_line(void)
+{
+	if (g_keep_line)
+	{
+		free(g_keep_line);
+		g_keep_line = NULL;
+	}
 }

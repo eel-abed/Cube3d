@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 19:33:33 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 16:17:20 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -174,9 +174,12 @@ void			cast_single_ray(t_game *game, t_ray *ray, int x);
 int				validate_and_process_texture(char **split, char **dest);
 int				validate_split_format(char **split, char *line);
 int				is_player_char(char c);
-int	is_playable_char(char c);
-int	validate_row_chars(t_game *game, int i, int *player_count);
-int	check_boundaries(t_game *game, int y, int x);
-int	check_adjacent_spaces(t_game *game, int y, int x);
+int				is_playable_char(char c);
+int				validate_row_chars(t_game *game, int i, int *player_count);
+int				check_boundaries(t_game *game, int y, int x);
+int				check_adjacent_spaces(t_game *game, int y, int x);
+void			cleanup_get_next_line(void);
+int				initialize_game(t_game *game);
+void			setup_hooks_and_run(t_game *game);
 
 #endif

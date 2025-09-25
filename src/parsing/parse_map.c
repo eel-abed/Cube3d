@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:12:59 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 18:40:55 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 16:05:33 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,5 +103,7 @@ int	read_texture_lines(t_game *game, int fd, int *textures_found)
 		free(line);
 		line = get_next_line(fd);
 	}
+	if (line)
+		free(line);
 	return (0);
 }
