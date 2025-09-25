@@ -6,7 +6,7 @@
 /*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:16:39 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 14:35:49 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/25 16:10:28 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ void	calculate_step_and_side_dist(t_game *game, t_ray *ray)
 	}
 }
 
-void	perform_dda(t_game *game, t_ray *ray)
+void	dda(t_game *game, t_ray *ray)
 {
 	while (ray->hit == 0)
 	{

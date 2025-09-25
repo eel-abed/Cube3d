@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
 /*   Updated: 2025/09/25 16:17:20 by eel-abed         ###   ########.fr       */
@@ -78,7 +78,7 @@ typedef struct s_ray
 	double		ray_dir_y;
 	int			map_x;
 	int			map_y;
-	double		delta_dist_x;
+	double		delta_dist_x;`
 	double		delta_dist_y;
 	double		side_dist_x;
 	double		side_dist_y;
@@ -149,7 +149,7 @@ void			cast_rays(t_game *game);
 void			cast_single_ray(t_game *game, t_ray *ray, int x);
 void			calculate_ray_direction(t_game *game, t_ray *ray, int x);
 void			calculate_step_and_side_dist(t_game *game, t_ray *ray);
-void			perform_dda(t_game *game, t_ray *ray);
+void			dda(t_game *game, t_ray *ray);
 void			calculate_wall_distance(t_game *game, t_ray *ray);
 void			calculate_line_height(t_ray *ray);
 void			draw_textured_line(t_game *game, t_ray *ray, int x);
