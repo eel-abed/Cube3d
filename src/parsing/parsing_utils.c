@@ -6,7 +6,7 @@
 /*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:59:36 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 21:24:50 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/25 22:01:43 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,39 +69,31 @@ int	is_empty_line(char *line)
 	return (1);
 }
 
-int	parse_color(char *line, int *color_dest)
+char	*extract_rgb_part(char *trimmed_line, char **identifier)
 {
-	char	*trimmed_line;
-	char	*identifier;
-	char	*rgb_part;
-	char	*cleaned_rgb;
-	int		result;
-	int		i, j;
-
-	i = 0;
-	trimmed_line = trim_whitespace(line);
-	if (!trimmed_line)
-		return (1);
 	if (trimmed_line[0] == 'F' || trimmed_line[0] == 'C')
 	{
-		identifier = malloc(2);
-		identifier[0] = trimmed_line[0];
-		identifier[1] = '\0';
-		rgb_part = trimmed_line + 1;
+		*identifier = malloc(2);
+		if (!*identifier)
+			return (NULL);
+		(*identifier)[0] = trimmed_line[0];
+		(*identifier)[1] = '\0';
+		return (trimmed_line + 1);
 	}
-	else
-	{
-		free(trimmed_line);
-		return (1);
-	}
+	return (NULL);
+}
+
+char	*clean_rgb_string(char *rgb_part)
+{
+	char	*cleaned_rgb;
+	int		i;
+	int		j;
+
 	cleaned_rgb = malloc(ft_strlen(rgb_part) + 1);
 	if (!cleaned_rgb)
-	{
-		free(identifier);
-		free(trimmed_line);
-		return (1);
-	}
-	i = 0, j = 0;
+		return (NULL);
+	i = 0;
+	j = 0;
 	while (rgb_part[i])
 	{
 		if (rgb_part[i] != ' ' && rgb_part[i] != '\t')
@@ -109,29 +101,52 @@ int	parse_color(char *line, int *color_dest)
 		i++;
 	}
 	cleaned_rgb[j] = '\0';
-	result = process_rgb_conversion(cleaned_rgb, color_dest);
-	free(identifier);
-	free(cleaned_rgb);
-	free(trimmed_line);
-	return (result);
+	return (cleaned_rgb);
 }
 
-int	parse_map_grid(t_game *game, int fd, char *file_path)
-{
-	int	map_lines;
-	int	max_width;
+// int	parse_color(char *line, int *color_dest)
+// {
+// 	char	*trimmed_line;
+// 	char	*identifier;
+// 	char	*rgb_part;
+// 	char	*cleaned_rgb;
+// 	int		result;
 
-	map_lines = count_map_lines(fd);
-	if (allocate_map_memory(game, map_lines))
-		return (1);
-	close(fd);
-	fd = open_map_file(file_path);
-	if (read_map_lines(game, fd, map_lines, &max_width))
-	{
-		close(fd);
-		return (1);
-	}
-	game->map.width = max_width;
-	close(fd);
-	return (0);
-}
+// 	trimmed_line = trim_whitespace(line);
+// 	if (!trimmed_line)
+// 		return (1);
+// 	rgb_part = extract_rgb_part(trimmed_line, &identifier);
+// 	if (!rgb_part)
+// 	{
+// 		free(trimmed_line);
+// 		return (1);
+// 	}
+// 	cleaned_rgb = clean_rgb_string(rgb_part);
+// 	if (!cleaned_rgb)
+// 		return(free(identifier),free(trimmed_line),1);
+// 	result = process_rgb_conversion(cleaned_rgb, color_dest);
+// 	free(identifier);
+// 	free(cleaned_rgb);
+// 	free(trimmed_line);
+// 	return (result);
+// }
+
+// int	parse_map_grid(t_game *game, int fd, char *file_path)
+// {
+// 	int	map_lines;
+// 	int	max_width;
+
+// 	map_lines = count_map_lines(fd);
+// 	if (allocate_map_memory(game, map_lines))
+// 		return (1);
+// 	close(fd);
+// 	fd = open_map_file(file_path);
+// 	if (read_map_lines(game, fd, map_lines, &max_width))
+// 	{
+// 		close(fd);
+// 		return (1);
+// 	}
+// 	game->map.width = max_width;
+// 	close(fd);
+// 	return (0);
+// }

@@ -6,7 +6,7 @@
 /*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 20:55:03 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/25 22:00:53 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -182,9 +182,24 @@ int				validate_row_chars(t_game *game, int i, int *player_count);
 int				check_boundaries(t_game *game, int y, int x);
 int				check_adjacent_spaces(t_game *game, int y, int x);
 int				validate_no_isolated_walls(t_game *game);
-void			flood_fill_mark_connected(t_game *game, char **visited, int y, int x);
+void			flood_fill_mark_connected(t_game *game, char **visited, int y,
+					int x);
 void			cleanup_get_next_line(void);
 int				initialize_game(t_game *game);
 void			setup_hooks_and_run(t_game *game);
-
+void			free_visited_array(char **visited, int height);
+int				check_isolated_walls(t_game *game, char **visited);
+void			mark_connected_walls(t_game *game, char **visited);
+char			**allocate_visited_array(t_game *game);
+void			flood_fill_mark_connected(t_game *game, char **visited, int y,
+					int x);
+int				is_wall_adjacent_to_playable(t_game *game, int i, int j);
+int				is_valid_char(char c);
+int				is_surrounded_by_walls(t_game *game, int y, int x);
+int				validate_no_isolated_walls(t_game *game);
+char			*clean_rgb_string(char *rgb_part);
+char	*extract_rgb_part(char *trimmed_line, char **identifier);
+int	is_empty_line(char *line);
+char	*trim_whitespace(char *str);
+void	ft_free_tab(char **tab);
 #endif
