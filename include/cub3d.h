@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 22:00:53 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/25 21:53:10 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -163,6 +163,8 @@ int				get_texture_color(t_game *game, t_ray *ray, int y);
 void			init_player_direction(t_game *game);
 int				read_map_lines(t_game *game, int fd, int map_lines,
 					int *max_width);
+int				process_line_reading(t_game *game, char *line, int *vars,
+					int map_lines);
 int				count_map_lines(int fd);
 int				process_rgb_conversion(char *rgb_str, int *color_dest);
 int				parse_split_validation(char **split);
@@ -172,9 +174,13 @@ void			rotate_player(t_game *game, double angle);
 int				is_valid_position(t_game *game, double x, double y);
 void			init_player_dir_vector(t_game *game);
 void			init_camera_plane(t_game *game);
+int				process_map_reading_loop(t_game *game, int fd, int *vars,
+					int map_lines);
 void			init_player_direction(t_game *game);
 void			cast_single_ray(t_game *game, t_ray *ray, int x);
 int				validate_and_process_texture(char **split, char **dest);
+int				read_map_lines(t_game *game, int fd, int map_lines,
+					int *max_width);
 int				validate_split_format(char **split, char *line);
 int				is_player_char(char c);
 int				is_playable_char(char c);
@@ -202,4 +208,20 @@ char	*extract_rgb_part(char *trimmed_line, char **identifier);
 int	is_empty_line(char *line);
 char	*trim_whitespace(char *str);
 void	ft_free_tab(char **tab);
+int				process_ea_texture(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_floor_color(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_ceiling_color(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_no_texture(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_so_texture(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_we_texture(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_texture_line(t_game *game, char *line,
+					int *textures_found);
+int				process_remaining_elements(t_game *game, char *line,
+					int *textures_found);
 #endif

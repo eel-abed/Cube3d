@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_grid.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:13:42 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 21:26:40 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/25 21:42:03 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,37 +70,27 @@ void	process_map_line(t_game *game, char *line, int *i, int *max_width)
 	(*i)++;
 }
 
-int	read_map_lines(t_game *game, int fd, int map_lines, int *max_width)
+int	process_line_reading(t_game *game, char *line, int *vars, int map_lines)
 {
-	char	*line;
-	int		i;
-	int		map_started;
-	int		map_ended;
+	int	*i;
+	int	*max_width;
+	int	*map_started;
+	int	*map_ended;
 
-	i = 0;
-	*max_width = 0;
-	map_started = 0;
-	map_ended = 0;
-	line = get_next_line(fd);
-	while (line != NULL)
+	i = &vars[0];
+	max_width = &vars[1];
+	map_started = &vars[2];
+	map_ended = &vars[3];
+	if (is_map_line(line))
 	{
-		if (is_map_line(line))
-		{
-			if (map_ended)
-				return(printf("Error\nMap has gaps - found map content after empty lines\n"),free(line),1);
-			map_started = 1;
-			process_map_line(game, line, &i, max_width);
-			if (i >= map_lines)
-			{
-				free(line);
-				break ;
-			}
-		}
-		else if (map_started && (line[0] == '\n' || line[0] == '\0'))
-			map_ended = 1;
-		free(line);
-		line = get_next_line(fd);
+		if (*map_ended)
+			return (printf("Error\n found map content after empty lines\n"), 1);
+		*map_started = 1;
+		process_map_line(game, line, i, max_width);
+		if (*i >= map_lines)
+			return (2);
 	}
-	game->map.grid[i] = NULL;
+	else if (*map_started && (line[0] == '\n' || line[0] == '\0'))
+		*map_ended = 1;
 	return (0);
 }
