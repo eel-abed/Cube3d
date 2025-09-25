@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_grid.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:13:42 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 18:57:29 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 21:26:40 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,14 +74,21 @@ int	read_map_lines(t_game *game, int fd, int map_lines, int *max_width)
 {
 	char	*line;
 	int		i;
+	int		map_started;
+	int		map_ended;
 
 	i = 0;
 	*max_width = 0;
+	map_started = 0;
+	map_ended = 0;
 	line = get_next_line(fd);
 	while (line != NULL)
 	{
 		if (is_map_line(line))
 		{
+			if (map_ended)
+				return(printf("Error\nMap has gaps - found map content after empty lines\n"),free(line),1);
+			map_started = 1;
 			process_map_line(game, line, &i, max_width);
 			if (i >= map_lines)
 			{
@@ -89,6 +96,8 @@ int	read_map_lines(t_game *game, int fd, int map_lines, int *max_width)
 				break ;
 			}
 		}
+		else if (map_started && (line[0] == '\n' || line[0] == '\0'))
+			map_ended = 1;
 		free(line);
 		line = get_next_line(fd);
 	}

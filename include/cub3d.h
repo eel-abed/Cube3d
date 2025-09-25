@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 19:13:04 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 20:55:03 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -181,6 +181,8 @@ int				is_playable_char(char c);
 int				validate_row_chars(t_game *game, int i, int *player_count);
 int				check_boundaries(t_game *game, int y, int x);
 int				check_adjacent_spaces(t_game *game, int y, int x);
+int				validate_no_isolated_walls(t_game *game);
+void			flood_fill_mark_connected(t_game *game, char **visited, int y, int x);
 void			cleanup_get_next_line(void);
 int				initialize_game(t_game *game);
 void			setup_hooks_and_run(t_game *game);

@@ -6,7 +6,7 @@
 /*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:49:17 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 16:14:40 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/25 21:27:16 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,8 @@ int	is_valid_position(t_game *game, double x, double y)
 	if (map_x < 0 || map_x >= game->map.width || map_y < 0
 		|| map_y >= game->map.height)
 		return (0);
-	if (game->map.grid[map_y][map_x] == '1')
+	if (game->map.grid[map_y][map_x] == '1'
+		|| game->map.grid[map_y][map_x] == 'B')
 		return (0);
 	return (1);
 }
