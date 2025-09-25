@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rendering.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 13:16:32 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 19:33:33 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 16:10:33 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void	cast_single_ray(t_game *game, t_ray *ray, int x)
 {
 	calculate_ray_direction(game, ray, x);
 	calculate_step_and_side_dist(game, ray);
-	perform_dda(game, ray);
+	dda(game, ray);
 	calculate_wall_distance(game, ray);
 	calculate_line_height(ray);
 }

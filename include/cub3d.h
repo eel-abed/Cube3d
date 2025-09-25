@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 19:33:33 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 16:10:44 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,7 +149,7 @@ void			cast_rays(t_game *game);
 void			cast_single_ray(t_game *game, t_ray *ray, int x);
 void			calculate_ray_direction(t_game *game, t_ray *ray, int x);
 void			calculate_step_and_side_dist(t_game *game, t_ray *ray);
-void			perform_dda(t_game *game, t_ray *ray);
+void			dda(t_game *game, t_ray *ray);
 void			calculate_wall_distance(t_game *game, t_ray *ray);
 void			calculate_line_height(t_ray *ray);
 void			draw_textured_line(t_game *game, t_ray *ray, int x);
