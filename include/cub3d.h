@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 20:55:03 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/25 21:43:10 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -163,6 +163,8 @@ int				get_texture_color(t_game *game, t_ray *ray, int y);
 void			init_player_direction(t_game *game);
 int				read_map_lines(t_game *game, int fd, int map_lines,
 					int *max_width);
+int				process_line_reading(t_game *game, char *line, int *vars,
+					int map_lines);
 int				count_map_lines(int fd);
 int				process_rgb_conversion(char *rgb_str, int *color_dest);
 int				parse_split_validation(char **split);
@@ -172,9 +174,13 @@ void			rotate_player(t_game *game, double angle);
 int				is_valid_position(t_game *game, double x, double y);
 void			init_player_dir_vector(t_game *game);
 void			init_camera_plane(t_game *game);
+int				process_map_reading_loop(t_game *game, int fd, int *vars,
+					int map_lines);
 void			init_player_direction(t_game *game);
 void			cast_single_ray(t_game *game, t_ray *ray, int x);
 int				validate_and_process_texture(char **split, char **dest);
+int				read_map_lines(t_game *game, int fd, int map_lines,
+					int *max_width);
 int				validate_split_format(char **split, char *line);
 int				is_player_char(char c);
 int				is_playable_char(char c);
@@ -182,7 +188,8 @@ int				validate_row_chars(t_game *game, int i, int *player_count);
 int				check_boundaries(t_game *game, int y, int x);
 int				check_adjacent_spaces(t_game *game, int y, int x);
 int				validate_no_isolated_walls(t_game *game);
-void			flood_fill_mark_connected(t_game *game, char **visited, int y, int x);
+void			flood_fill_mark_connected(t_game *game, char **visited, int y,
+					int x);
 void			cleanup_get_next_line(void);
 int				initialize_game(t_game *game);
 void			setup_hooks_and_run(t_game *game);
