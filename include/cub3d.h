@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 16:17:20 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 18:22:11 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ typedef struct s_ray
 	double		ray_dir_y;
 	int			map_x;
 	int			map_y;
-	double		delta_dist_x;`
+	double		delta_dist_x;
 	double		delta_dist_y;
 	double		side_dist_x;
 	double		side_dist_y;
