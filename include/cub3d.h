@@ -193,6 +193,21 @@ void			flood_fill_mark_connected(t_game *game, char **visited, int y,
 void			cleanup_get_next_line(void);
 int				initialize_game(t_game *game);
 void			setup_hooks_and_run(t_game *game);
+void			free_visited_array(char **visited, int height);
+int				check_isolated_walls(t_game *game, char **visited);
+void			mark_connected_walls(t_game *game, char **visited);
+char			**allocate_visited_array(t_game *game);
+void			flood_fill_mark_connected(t_game *game, char **visited, int y,
+					int x);
+int				is_wall_adjacent_to_playable(t_game *game, int i, int j);
+int				is_valid_char(char c);
+int				is_surrounded_by_walls(t_game *game, int y, int x);
+int				validate_no_isolated_walls(t_game *game);
+char			*clean_rgb_string(char *rgb_part);
+char	*extract_rgb_part(char *trimmed_line, char **identifier);
+int	is_empty_line(char *line);
+char	*trim_whitespace(char *str);
+void	ft_free_tab(char **tab);
 int				process_ea_texture(t_game *game, char *trimmed_line,
 					int *textures_found);
 int				process_floor_color(t_game *game, char *trimmed_line,
@@ -207,7 +222,6 @@ int				process_we_texture(t_game *game, char *trimmed_line,
 					int *textures_found);
 int				process_texture_line(t_game *game, char *line,
 					int *textures_found);
-
 int				process_remaining_elements(t_game *game, char *line,
 					int *textures_found);
 #endif
