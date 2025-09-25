@@ -6,7 +6,7 @@
 #    By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/27 13:52:24 by eel-abed          #+#    #+#              #
-#    Updated: 2025/09/25 21:43:28 by eel-abed         ###   ########.fr        #
+#    Updated: 2025/09/25 21:52:35 by eel-abed         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,6 +29,8 @@ SRC = 	src/main.c \
 		src/main_utils_utils.c \
 		src/parsing/parse_map.c \
 		src/parsing/parse_map_utils.c \
+		src/parsing/parse_map_utils_utils.c \
+		src/parsing/parse_map_abu.c \
 		src/parsing/validate_map_utils.c \
 		src/parsing/validate_map_utils_utils.c \
 		src/parsing/parse_textures.c \

@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 21:43:10 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 21:53:10 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -193,5 +193,21 @@ void			flood_fill_mark_connected(t_game *game, char **visited, int y,
 void			cleanup_get_next_line(void);
 int				initialize_game(t_game *game);
 void			setup_hooks_and_run(t_game *game);
+int				process_ea_texture(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_floor_color(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_ceiling_color(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_no_texture(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_so_texture(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_we_texture(t_game *game, char *trimmed_line,
+					int *textures_found);
+int				process_texture_line(t_game *game, char *line,
+					int *textures_found);
 
+int				process_remaining_elements(t_game *game, char *line,
+					int *textures_found);
 #endif
