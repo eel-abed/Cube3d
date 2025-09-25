@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+         #
+#    By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/27 13:52:24 by eel-abed          #+#    #+#              #
-#    Updated: 2025/09/25 21:52:35 by eel-abed         ###   ########.fr        #
+#    Updated: 2025/09/25 22:18:55 by eel-abed         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,6 +31,7 @@ SRC = 	src/main.c \
 		src/parsing/parse_map_utils.c \
 		src/parsing/parse_map_utils_utils.c \
 		src/parsing/parse_map_abu.c \
+		src/parsing/parse_map_WESH.c \
 		src/parsing/validate_map_utils.c \
 		src/parsing/validate_map_utils_utils.c \
 		src/parsing/parse_textures.c \
@@ -46,7 +47,7 @@ SRC = 	src/main.c \
 	src/raycast/rendering.c\
 	src/raycast/movement.c\
 	lib/Get_next_line/get_next_line.c\
-	/home/mafourni/Desktop/yu/Cube3d/src/parsing/new.c
+	src/parsing/new.c
 
 OBJ = $(SRC:%.c=$(OBJ_DIR)/%.o)
 

@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 21:53:10 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 22:17:42 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,6 +122,10 @@ int				parse_map(t_game *game, char *file_path);
 
 int				parse_textures_and_colors(t_game *game, int fd);
 int				parse_texture(char **dest, char *line);
+int				extract_texture_identifier(char *trimmed_line, char **identifier,
+					char **path_start);
+int				process_texture_assignment(char **dest, char *identifier,
+					char *texture_path);
 int				validate_texture_file(char *path);
 int				parse_color(char *line, int *color_dest);
 void			convert_spaces_to_zeros(char *line);
