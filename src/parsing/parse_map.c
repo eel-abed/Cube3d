@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:12:59 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 16:05:33 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 19:13:13 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,54 +24,70 @@ void	initialize_map_data(t_game *game)
 
 int	process_texture_line(t_game *game, char *line, int *textures_found)
 {
-	if (ft_strncmp(line, "NO ", 3) == 0)
+	char	*trimmed_line;
+	int		result;
+
+	trimmed_line = trim_whitespace(line);
+	if (!trimmed_line)
+		return (1);
+	result = 0;
+	if (ft_strncmp(trimmed_line, "NO ", 3) == 0)
 	{
-		if (parse_texture(&game->map.no_texture, line) == 0)
+		if (parse_texture(&game->map.no_texture, trimmed_line) == 0)
 			(*textures_found)++;
 		else
-			return (1);
+			result = 1;
 	}
-	else if (ft_strncmp(line, "SO ", 3) == 0)
+	else if (ft_strncmp(trimmed_line, "SO ", 3) == 0)
 	{
-		if (parse_texture(&game->map.so_texture, line) == 0)
+		if (parse_texture(&game->map.so_texture, trimmed_line) == 0)
 			(*textures_found)++;
 		else
-			return (1);
+			result = 1;
 	}
-	else if (ft_strncmp(line, "WE ", 3) == 0)
+	else if (ft_strncmp(trimmed_line, "WE ", 3) == 0)
 	{
-		if (parse_texture(&game->map.we_texture, line) == 0)
+		if (parse_texture(&game->map.we_texture, trimmed_line) == 0)
 			(*textures_found)++;
 		else
-			return (1);
+			result = 1;
 	}
-	return (0);
+	free(trimmed_line);
+	return (result);
 }
 
 int	process_remaining_elements(t_game *game, char *line, int *textures_found)
 {
-	if (ft_strncmp(line, "EA ", 3) == 0)
+	char	*trimmed_line;
+	int		result;
+
+	trimmed_line = trim_whitespace(line);
+	if (!trimmed_line)
+		return (1);
+	result = 0;
+	if (ft_strncmp(trimmed_line, "EA ", 3) == 0)
 	{
-		if (parse_texture(&game->map.ea_texture, line) == 0)
+		if (parse_texture(&game->map.ea_texture, trimmed_line) == 0)
 			(*textures_found)++;
 		else
-			return (1);
+			result = 1;
 	}
-	else if (ft_strncmp(line, "F ", 2) == 0)
+	else if (ft_strncmp(trimmed_line, "F ", 2) == 0)
 	{
-		if (parse_color(line, &game->map.floor_color) == 0)
+		if (parse_color(trimmed_line, &game->map.floor_color) == 0)
 			(*textures_found)++;
 		else
-			return (1);
+			result = 1;
 	}
-	else if (ft_strncmp(line, "C ", 2) == 0)
+	else if (ft_strncmp(trimmed_line, "C ", 2) == 0)
 	{
-		if (parse_color(line, &game->map.ceiling_color) == 0)
+		if (parse_color(trimmed_line, &game->map.ceiling_color) == 0)
 			(*textures_found)++;
 		else
-			return (1);
+			result = 1;
 	}
-	return (0);
+	free(trimmed_line);
+	return (result);
 }
 
 int	process_line_content(t_game *game, char *line, int *textures_found)
@@ -89,7 +105,7 @@ int	read_texture_lines(t_game *game, int fd, int *textures_found)
 	line = get_next_line(fd);
 	while (*textures_found < 6 && line != NULL)
 	{
-		if (line[0] == '\n' || line[0] == '\0')
+		if (is_empty_line(line))
 		{
 			free(line);
 			line = get_next_line(fd);

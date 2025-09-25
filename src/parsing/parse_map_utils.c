@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 18:28:40 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 18:48:06 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 19:13:29 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,21 +67,52 @@ int	process_map_data(t_game *game, int fd, char *file_path)
 
 int	parse_texture(char **dest, char *line)
 {
-	char	**split;
+	char	*trimmed_line;
+	char	*identifier;
+	char	*path_start;
+	char	*texture_path;
+	int		result;
 
-	split = ft_split(line, ' ');
-	if (!split)
+	trimmed_line = trim_whitespace(line);
+	if (!trimmed_line)
 		return (1);
-	if (validate_split_format(split, line))
+	if (ft_strncmp(trimmed_line, "NO", 2) == 0 || ft_strncmp(trimmed_line, "SO",
+			2) == 0 || ft_strncmp(trimmed_line, "EA", 2) == 0
+		|| ft_strncmp(trimmed_line, "WE", 2) == 0)
 	{
-		ft_free_tab(split);
+		identifier = malloc(3);
+		ft_memcpy(identifier, trimmed_line, 2);
+		identifier[2] = '\0';
+		path_start = trimmed_line + 2;
+	}
+	else
+	{
+		free(trimmed_line);
 		return (1);
 	}
-	if (validate_and_process_texture(split, dest))
+	texture_path = trim_whitespace(path_start);
+	if (!texture_path)
 	{
-		ft_free_tab(split);
+		free(identifier);
+		free(trimmed_line);
 		return (1);
 	}
-	ft_free_tab(split);
-	return (0);
+	if (*dest)
+	{
+		printf("Error\nTexture %s already defined\n", identifier);
+		result = 1;
+	}
+	else if (validate_texture_file(texture_path) != 0)
+	{
+		result = 1;
+	}
+	else
+	{
+		*dest = ft_strdup(texture_path);
+		result = (*dest == NULL);
+	}
+	free(identifier);
+	free(texture_path);
+	free(trimmed_line);
+	return (result);
 }

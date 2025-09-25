@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:59:36 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/22 18:20:33 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 19:15:28 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,19 +27,91 @@ void	ft_free_tab(char **tab)
 	free(tab);
 }
 
+char	*trim_whitespace(char *str)
+{
+	char	*start;
+	char	*end;
+	char	*result;
+	int		len;
+
+	if (!str)
+		return (NULL);
+	start = str;
+	while (*start && (*start == ' ' || *start == '\t'))
+		start++;
+	if (*start == '\0')
+		return (ft_strdup(""));
+	end = start + ft_strlen(start) - 1;
+	while (end > start && (*end == ' ' || *end == '\t' || *end == '\n'))
+		end--;
+	len = end - start + 1;
+	result = malloc(len + 1);
+	if (!result)
+		return (NULL);
+	ft_memcpy(result, start, len);
+	result[len] = '\0';
+	return (result);
+}
+
+int	is_empty_line(char *line)
+{
+	int	i;
+
+	if (!line)
+		return (1);
+	i = 0;
+	while (line[i])
+	{
+		if (line[i] != ' ' && line[i] != '\t' && line[i] != '\n')
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
 int	parse_color(char *line, int *color_dest)
 {
-	char	**split;
+	char	*trimmed_line;
+	char	*identifier;
+	char	*rgb_part;
+	char	*cleaned_rgb;
 	int		result;
+	int		i = 0, j;
 
-	split = ft_split(line, ' ');
-	if (parse_split_validation(split))
+	trimmed_line = trim_whitespace(line);
+	if (!trimmed_line)
+		return (1);
+	if (trimmed_line[0] == 'F' || trimmed_line[0] == 'C')
 	{
-		ft_free_tab(split);
+		identifier = malloc(2);
+		identifier[0] = trimmed_line[0];
+		identifier[1] = '\0';
+		rgb_part = trimmed_line + 1;
+	}
+	else
+	{
+		free(trimmed_line);
 		return (1);
 	}
-	result = process_rgb_conversion(split[1], color_dest);
-	ft_free_tab(split);
+	cleaned_rgb = malloc(ft_strlen(rgb_part) + 1);
+	if (!cleaned_rgb)
+	{
+		free(identifier);
+		free(trimmed_line);
+		return (1);
+	}
+	i = 0, j = 0;
+	while (rgb_part[i])
+	{
+		if (rgb_part[i] != ' ' && rgb_part[i] != '\t')
+			cleaned_rgb[j++] = rgb_part[i];
+		i++;
+	}
+	cleaned_rgb[j] = '\0';
+	result = process_rgb_conversion(cleaned_rgb, color_dest);
+	free(identifier);
+	free(cleaned_rgb);
+	free(trimmed_line);
 	return (result);
 }
 

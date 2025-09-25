@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 18:58:44 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 19:13:04 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -135,6 +135,8 @@ int				check_file_extension(char *filename);
 int				open_map_file(char *file_path);
 int				is_map_line(char *line);
 void			ft_free_tab(char **tab);
+char			*trim_whitespace(char *str);
+int				is_empty_line(char *line);
 void			init_game(t_game *game);
 void			clean_exit(t_game *game, int status);
 int				handle_keypress(int keycode, t_game *game);
