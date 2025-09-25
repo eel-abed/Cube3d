@@ -6,7 +6,7 @@
 /*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 20:10:00 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/23 18:19:52 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/25 16:15:46 by eel-abed         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ static void	clean_map_data(t_game *game)
 
 void	clean_exit(t_game *game, int status)
 {
+	cleanup_get_next_line();
 	clean_textures(game);
 	clean_mlx(game);
 	clean_map_data(game);
@@ -79,20 +80,15 @@ int	main(int argc, char **argv)
 	init_game(&game);
 	if (parse_map(&game, argv[1]) == 0)
 	{
-		if (!init_graphics(&game))
+		if (!initialize_game(&game))
 			clean_exit(&game, 1);
-		init_player_direction(&game);
-		if (!load_textures(&game))
-			clean_exit(&game, 1);
-		mlx_hook(game.win, 2, 1L << 0, handle_keypress, &game);
-		mlx_hook(game.win, 3, 1L << 1, handle_keyrelease, &game);
-		mlx_hook(game.win, 17, 1L << 17, handle_close, &game);
-		mlx_loop_hook(game.mlx, render_frame, &game);
-		render_frame(&game);
-		mlx_loop(game.mlx);
+		setup_hooks_and_run(&game);
 	}
 	else
+	{
+		cleanup_get_next_line();
 		return (1);
+	}
 	clean_exit(&game, 0);
 	return (0);
 }
