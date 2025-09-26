@@ -3,20 +3,18 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+         #
+#    By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/27 13:52:24 by eel-abed          #+#    #+#              #
-#    Updated: 2025/09/25 22:18:55 by eel-abed         ###   ########.fr        #
+#    Updated: 2025/09/26 15:15:50 by mafourni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = cub3D
 
-# Compilateur et flags
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-# Répertoires
 SRC_DIR = src
 OBJ_DIR = obj
 INC_DIR = include
@@ -38,16 +36,16 @@ SRC = 	src/main.c \
 		src/parsing/parse_grid.c \
 		src/parsing/parse_grid_utils.c \
 		src/parsing/parse_colors.c \
-	src/parsing/parse_file.c\
-	src/parsing/validate_map.c\
-	src/parsing/parsing_utils.c\
-	src/raycast/init_graphics.c\
-	src/raycast/textures.c\
-	src/raycast/raycasting.c\
-	src/raycast/rendering.c\
-	src/raycast/movement.c\
-	lib/Get_next_line/get_next_line.c\
-	src/parsing/new.c
+		src/parsing/parse_file.c\
+		src/parsing/validate_map.c\
+		src/parsing/parsing_utils.c\
+		src/raycast/init_graphics.c\
+		src/raycast/textures.c\
+		src/raycast/raycasting.c\
+		src/raycast/rendering.c\
+		src/raycast/movement.c\
+		lib/Get_next_line/get_next_line.c\
+		src/parsing/new.c
 
 OBJ = $(SRC:%.c=$(OBJ_DIR)/%.o)
 

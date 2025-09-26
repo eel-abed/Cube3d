@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:30:29 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 22:17:42 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/26 15:17:01 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,11 +119,10 @@ typedef struct s_game
 }				t_game;
 
 int				parse_map(t_game *game, char *file_path);
-
 int				parse_textures_and_colors(t_game *game, int fd);
 int				parse_texture(char **dest, char *line);
-int				extract_texture_identifier(char *trimmed_line, char **identifier,
-					char **path_start);
+int				extract_texture_identifier(char *trimmed_line,
+					char **identifier, char **path_start);
 int				process_texture_assignment(char **dest, char *identifier,
 					char *texture_path);
 int				validate_texture_file(char *path);
@@ -208,10 +207,10 @@ int				is_valid_char(char c);
 int				is_surrounded_by_walls(t_game *game, int y, int x);
 int				validate_no_isolated_walls(t_game *game);
 char			*clean_rgb_string(char *rgb_part);
-char	*extract_rgb_part(char *trimmed_line, char **identifier);
-int	is_empty_line(char *line);
-char	*trim_whitespace(char *str);
-void	ft_free_tab(char **tab);
+char			*extract_rgb_part(char *trimmed_line, char **identifier);
+int				is_empty_line(char *line);
+char			*trim_whitespace(char *str);
+void			ft_free_tab(char **tab);
 int				process_ea_texture(t_game *game, char *trimmed_line,
 					int *textures_found);
 int				process_floor_color(t_game *game, char *trimmed_line,
