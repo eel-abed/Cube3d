@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main_utils_utils.c                                 :+:      :+:    :+:   */
+/*   init_and_hooks.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eel-abed <eel-abed@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/25 16:15:59 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 16:16:12 by eel-abed         ###   ########.fr       */
+/*   Updated: 2025/09/26 15:32:09 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,10 @@ void	setup_hooks_and_run(t_game *game)
 	mlx_loop_hook(game->mlx, render_frame, game);
 	render_frame(game);
 	mlx_loop(game->mlx);
+}
+
+void	init_game(t_game *game)
+{
+	ft_bzero(game, sizeof(t_game));
+	ft_bzero(&game->keys, sizeof(t_keys));
 }

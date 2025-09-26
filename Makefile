@@ -6,7 +6,7 @@
 #    By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/27 13:52:24 by eel-abed          #+#    #+#              #
-#    Updated: 2025/09/26 15:15:50 by mafourni         ###   ########.fr        #
+#    Updated: 2025/09/26 15:28:40 by mafourni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,22 +22,22 @@ LIBFT_DIR = lib/LIBFT_WITH_BONUS-master
 MLX_DIR = lib/minilibx-linux
 GNL_DIR = lib/Get_next_line
 
-SRC = 	src/main.c \
-		src/main_utils.c \
-		src/main_utils_utils.c \
+SRC = 	src/main_and_clean.c \
+		src/keypress.c \
+		src/init_and_hooks.c \
 		src/parsing/parse_map.c \
 		src/parsing/parse_map_utils.c \
-		src/parsing/parse_map_utils_utils.c \
-		src/parsing/parse_map_abu.c \
-		src/parsing/parse_map_WESH.c \
-		src/parsing/validate_map_utils.c \
-		src/parsing/validate_map_utils_utils.c \
+		src/parsing/parse_map_utils_2.c \
+		src/parsing/parse_map_utils_4.c \
+		src/parsing/parse_map_utils_3.c \
+		src/parsing/valid_map.c\
+		src/parsing/valid_map_utils.c \
+		src/parsing/valid_map_utils_2.c \
 		src/parsing/parse_textures.c \
 		src/parsing/parse_grid.c \
 		src/parsing/parse_grid_utils.c \
-		src/parsing/parse_colors.c \
+		src/parsing/parse_rgb_format.c \
 		src/parsing/parse_file.c\
-		src/parsing/validate_map.c\
 		src/parsing/parsing_utils.c\
 		src/raycast/init_graphics.c\
 		src/raycast/textures.c\
@@ -45,7 +45,7 @@ SRC = 	src/main.c \
 		src/raycast/rendering.c\
 		src/raycast/movement.c\
 		lib/Get_next_line/get_next_line.c\
-		src/parsing/new.c
+		src/parsing/parse_colors_and_check_walls_also.c
 
 OBJ = $(SRC:%.c=$(OBJ_DIR)/%.o)
 

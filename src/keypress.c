@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main_utils.c                                       :+:      :+:    :+:   */
+/*   keypress.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mafourni <mafourni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 18:19:16 by eel-abed          #+#    #+#             */
-/*   Updated: 2025/09/25 16:14:13 by mafourni         ###   ########.fr       */
+/*   Updated: 2025/09/26 15:32:16 by mafourni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,10 +76,4 @@ int	handle_close(t_game *game)
 {
 	clean_exit(game, 0);
 	return (0);
-}
-
-void	init_game(t_game *game)
-{
-	ft_bzero(game, sizeof(t_game));
-	ft_bzero(&game->keys, sizeof(t_keys));
 }
